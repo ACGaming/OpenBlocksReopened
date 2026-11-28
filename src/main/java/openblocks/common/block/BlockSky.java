@@ -13,7 +13,6 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import openblocks.client.renderer.skyblock.SkyBlockCustomLayer;
 import openblocks.client.renderer.skyblock.SkyBlockRenderer;
 import openmods.block.OpenBlock;
 import openmods.infobook.BookDocumentation;
@@ -115,7 +114,7 @@ public class BlockSky extends OpenBlock {
 	@Override
 	public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
 		return isActive(state) && SkyBlockRenderer.INSTANCE.isActive()
-			   ? layer == SkyBlockCustomLayer.instance().getBlockRenderLayer()
+			   ? layer == SkyBlockRenderer.LAYER
 			   : layer == BlockRenderLayer.SOLID;
 	}
 

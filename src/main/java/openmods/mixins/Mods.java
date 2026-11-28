@@ -2,29 +2,29 @@ package openmods.mixins;
 
 import net.minecraftforge.fml.common.Loader;
 
-public class Mods {
-	public static final String MINECRAFT = "minecraft";
-	public static final String NOTHIRIUM = "nothirium";
+public enum Mods {
+	MINECRAFT("minecraft"),
+	NOTHIRIUM("nothirium"),
+	CELERITAS("celeritas"),
+	;
 
-	public static class Loaded {
-		private static final Loaded NOTHIRIUM = new Loaded(Mods.NOTHIRIUM);
+	private final String modId;
+	private boolean loaded;
+	private boolean initialized;
 
-		public static boolean nothirium() {return NOTHIRIUM.loaded();}
+	Mods(String modId) {
+		this.modId = modId;
+	}
 
-		private final String modId;
-		private boolean loaded = false;
-		private boolean initialized = false;
+	public String modId() {
+		return modId;
+	}
 
-		Loaded(String modId) {
-			this.modId = modId;
+	public boolean loaded() {
+		if (!initialized) {
+			initialized = true;
+			loaded = Loader.isModLoaded(modId);
 		}
-
-		private boolean loaded() {
-			if (!initialized) {
-				initialized = true;
-				loaded = Loader.isModLoaded(modId);
-			}
-			return loaded;
-		}
+		return loaded;
 	}
 }

@@ -7,73 +7,54 @@ import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.client.FMLClientHandler;
 import openblocks.Config;
-import openblocks.OpenBlocks;
 import openmods.Log;
 import openmods.mixins.Mods;
 import openmods.reflection.MethodAccess;
 import openmods.reflection.MethodAccess.Function0;
-import openmods.renderer.shaders.ShaderProgram;
-import openmods.renderer.shaders.ShaderProgramBuilder;
 import openmods.utils.render.FramebufferBlitter;
-import org.lwjgl.opengl.GL20;
 
-public class SkyBlockRenderer implements IResourceManagerReloadListener {
-	public static final SkyBlockRenderer INSTANCE = new SkyBlockRenderer();
-	private static final ResourceLocation VERTEX_SOURCE_LOC = OpenBlocks.location("shaders/skyblock/" + renderBackend() + "/skyblock.vert");
-	private static final ResourceLocation FRAGMENT_SOURCE_LOC = OpenBlocks.location("shaders/skyblock/" + renderBackend() + "/skyblock.frag");
+public abstract class SkyBlockRenderer implements IResourceManagerReloadListener {
+	public static final int INITIAL_BUFFER_SIZE = 131072;
 
-	private Framebuffer skyFb;
+	public static final SkyBlockRenderer INSTANCE = createRenderer();
+	public static final BlockRenderLayer LAYER = getSkyBlockRenderLayer();
+
+	private static SkyBlockRenderer createRenderer() {
+		if (Mods.CELERITAS.loaded()) return new CeleritasSkyBlockRenderer();
+		if (Mods.NOTHIRIUM.loaded()) return new NothiriumSkyBlockRenderer();
+		return new VanillaSkyBlockRenderer();
+	}
+
+	private static BlockRenderLayer getSkyBlockRenderLayer() {
+		try {
+			return BlockRenderLayer.valueOf("SKY_BLOCK");
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
+	}
+
+	protected Framebuffer skyFb;
 	private boolean isActive;
 
-	private ShaderProgram shader;
-
-	public ShaderProgram shader() {
-		return shader;
+	public final boolean isActive() {
+		return isActive;
 	}
 
 	@Override
 	public void onResourceManagerReload(IResourceManager resourceManager) {
 		isActive = checkActivationConditions();
-		if (isActive) {
-			ShaderProgramBuilder builder = new ShaderProgramBuilder();
-			builder.addShader(VERTEX_SOURCE_LOC, GL20.GL_VERTEX_SHADER);
-			builder.addShader(FRAGMENT_SOURCE_LOC, GL20.GL_FRAGMENT_SHADER);
-			if (Mods.Loaded.nothirium()) {
-				builder.addAttribute("a_Pos", 0);
-				builder.addAttribute("a_Offset", 4);
-			}
-			shader = builder.build();
-			Log.info("Sky block renderer activated using %s backend", renderBackend());
-		}
-	}
-
-	public boolean isActive() {
-		return isActive;
-	}
-
-	private static String renderBackend() {
-		return Mods.Loaded.nothirium() ? Mods.NOTHIRIUM : Mods.MINECRAFT;
 	}
 
 	private static boolean checkActivationConditions() {
 		if (!Config.renderSkyBlocks) {
-			Log.info("Disabled by config");
+			Log.info("SkyBlock rendering disabled by config");
 			return false;
 		}
 
-		// force class load
-		BlockRenderLayer ignored = BlockRenderLayer.SOLID;
-
-		if (SkyBlockCustomLayer.instance() == null) {
-			Log.info("Custom sky block render layer was not initialized, did you enable custom_render_layers and sky_block_rendering?");
-			return false;
-		}
-
-		if (SkyBlockCustomLayer.instance().getBlockRenderLayer() == null) {
-			Log.severe("Custom sky block render layer is missing, this is not a good sign");
+		if (LAYER == null) {
+			Log.severe("SkyBlock rendering is enabled, but the sky block custom render layer failed to inject!");
 			return false;
 		}
 
@@ -113,6 +94,7 @@ public class SkyBlockRenderer implements IResourceManagerReloadListener {
 	}
 
 	public void preTerrainRenderHook() {
+		if (!isActive) return;
 		final Framebuffer fb = Minecraft.getMinecraft().getFramebuffer();
 
 		if (skyFb == null) {
@@ -127,21 +109,13 @@ public class SkyBlockRenderer implements IResourceManagerReloadListener {
 	}
 
 	public boolean preRenderLayer() {
-		if (!isActive) return false;
-
-		shader.bind();
-		final Minecraft mc = Minecraft.getMinecraft();
-		shader.uniform1i("skyboxTexture", 0);
-		shader.uniform2f("screenSize", mc.displayWidth, mc.displayHeight);
-
-		GlStateManager.disableAlpha();
+		if (!isActive || skyFb == null) return false;
+		GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
 		skyFb.bindFramebufferTexture();
 		return true;
 	}
 
 	public void postRenderLayer() {
-		shader.release();
 
-		GlStateManager.enableAlpha();
 	}
 }

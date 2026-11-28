@@ -3,9 +3,14 @@
   "refmap": "openblocks.refmap.json",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_8",
+  "injectors": {
+    "defaultRequire": 1
+  },
   "mixins": [
+    "BlockRenderLayerMixin"
   ],
   "client": [
-    "EntityRendererMixin"
+    "EntityRendererMixin",
+    "RegionRenderCacheBuilderMixin"
   ]
 }
