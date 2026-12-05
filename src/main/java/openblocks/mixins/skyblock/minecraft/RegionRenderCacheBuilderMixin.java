@@ -1,10 +1,8 @@
-package openmods.mixins.customrenderlayer.minecraft;
+package openblocks.mixins.skyblock.minecraft;
 
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.RegionRenderCacheBuilder;
-import net.minecraft.util.BlockRenderLayer;
-import openmods.renderer.renderlayer.CustomLayer;
-import openmods.renderer.renderlayer.ICustomRenderLayer;
+import openblocks.client.renderer.skyblock.SkyBlockRenderer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,10 +17,8 @@ public class RegionRenderCacheBuilderMixin {
 	private BufferBuilder[] worldRenderers;
 
 	@Inject(method = "<init>", at = @At("RETURN"))
-	private void openmods$injectCustomLayerBuffers(CallbackInfo ci) {
-		for (ICustomRenderLayer layer : CustomLayer.LAYERS) {
-			int ordinal = layer.ordinal(BlockRenderLayer.class);
-			this.worldRenderers[ordinal] = new BufferBuilder(layer.initialBufferSize());
-		}
+	private void openblocks$injectCustomLayerBuffers(CallbackInfo ci) {
+		int ordinal = SkyBlockRenderer.LAYER.ordinal();
+		this.worldRenderers[ordinal] = new BufferBuilder(SkyBlockRenderer.INITIAL_BUFFER_SIZE);
 	}
 }

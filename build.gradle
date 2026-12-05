@@ -110,6 +110,20 @@ repositories {
         name 'OpenMods Third Party'
         url 'https://repo.openmods.info/artifactory/simple/thirdparty'
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CeleritasArtifacts'
+                url = 'https://maven.outlands.top/releases'
+                metadataSources {artifact()}
+            }
+        }
+        filter {
+            includeModule('org.embeddedt', 'celeritas-forge-mc12.2')
+            includeModule('org.embeddedt.celeritas', 'celeritas-common')
+        }
+    }
+    mavenCentral()
     mavenLocal() // Must be last for caching to work
 }
 
@@ -139,12 +153,26 @@ dependencies {
     compileOnly "info.computercraft:ComputerCraft-API:1.80pr0"
     compileOnly "info.openmods:OpenPeripheralCore-API:3.5-unstable"
 
-    // debug stuff
+    // --- mod compat ---
     compileOnly rfg.deobf("curse.maven:renderlib-624967:6461209")
     compileOnly rfg.deobf("curse.maven:nothirium-624960:7441674")
     //runtimeOnly rfg.deobf("curse.maven:renderlib-624967:6461209")
     //runtimeOnly rfg.deobf("curse.maven:nothirium-624960:7441674")
 
+    var celeritasVersion = "2.5.0-autobuild.dab5c318"
+    compileOnly "org.embeddedt:celeritas-forge-mc12.2:${celeritasVersion}:dev@jar"
+    compileOnly "org.embeddedt.celeritas:celeritas-common:${celeritasVersion}:downgraded-8@jar"
+    compileOnly "org.joml:joml:1.10.5"
+    //runtimeOnly "org.embeddedt:celeritas-forge-mc12.2:${celeritasVersion}:dev@jar"
+    //runtimeOnly "org.embeddedt.celeritas:celeritas-common:${celeritasVersion}:downgraded-8@jar"
+    //runtimeOnly "org.joml:joml:1.10.5"
+
+    compileOnly rfg.deobf("curse.maven:creativecore-257814:4722163")
+    compileOnly rfg.deobf("curse.maven:littletiles-257818:5180387")
+    //runtimeOnly rfg.deobf("curse.maven:creativecore-257814:4722163")
+    //runtimeOnly rfg.deobf("curse.maven:littletiles-257818:5180387")
+
+    // debug stuff
     //runtimeOnly rfg.deobf("curse.maven:spark-361579:3542217")
 }
 

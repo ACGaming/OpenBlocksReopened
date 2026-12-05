@@ -1,8 +1,11 @@
 {
-  "package": "openmods.mixins.customrenderlayer.nothirium",
+  "package": "openblocks.mixins.skyblock.nothirium",
   "refmap": "openblocks.refmap.json",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_8",
+  "injectors": {
+    "defaultRequire": 1
+  },
   "mixins": [
     "ChunkRendererGLMixin",
     "ChunkRenderPassMixin"
