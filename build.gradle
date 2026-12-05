@@ -153,7 +153,7 @@ dependencies {
     compileOnly "info.computercraft:ComputerCraft-API:1.80pr0"
     compileOnly "info.openmods:OpenPeripheralCore-API:3.5-unstable"
 
-    // debug stuff
+    // --- mod compat ---
     compileOnly rfg.deobf("curse.maven:renderlib-624967:6461209")
     compileOnly rfg.deobf("curse.maven:nothirium-624960:7441674")
     //runtimeOnly rfg.deobf("curse.maven:renderlib-624967:6461209")
@@ -167,6 +167,12 @@ dependencies {
     //runtimeOnly "org.embeddedt.celeritas:celeritas-common:${celeritasVersion}:downgraded-8@jar"
     //runtimeOnly "org.joml:joml:1.10.5"
 
+    compileOnly rfg.deobf("curse.maven:creativecore-257814:4722163")
+    compileOnly rfg.deobf("curse.maven:littletiles-257818:5180387")
+    //runtimeOnly rfg.deobf("curse.maven:creativecore-257814:4722163")
+    //runtimeOnly rfg.deobf("curse.maven:littletiles-257818:5180387")
+
+    // debug stuff
     //runtimeOnly rfg.deobf("curse.maven:spark-361579:3542217")
 }
 

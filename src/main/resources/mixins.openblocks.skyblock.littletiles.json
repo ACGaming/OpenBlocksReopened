@@ -1,0 +1,15 @@
+{
+  "package": "openblocks.mixins.skyblock.littletiles",
+  "refmap": "openblocks.refmap.json",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "LittleTileMixin"
+  ],
+  "client": [
+    "RenderingThreadMixin"
+  ]
+}

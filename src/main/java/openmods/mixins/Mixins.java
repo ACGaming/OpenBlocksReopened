@@ -11,6 +11,7 @@ public enum Mixins {
 			.early("mixins.openblocks.skyblock.minecraft.json")
 			.lateMod(Mods.NOTHIRIUM.modId(), "mixins.openblocks.skyblock.nothirium.json")
 			.lateMod(Mods.CELERITAS.modId(), "mixins.openblocks.skyblock.celeritas.json")
+			.lateMod(Mods.LITTLETILES.modId(), "mixins.openblocks.skyblock.littletiles.json")
 	),
 	;
 

@@ -6,6 +6,7 @@ public enum Mods {
 	MINECRAFT("minecraft"),
 	NOTHIRIUM("nothirium"),
 	CELERITAS("celeritas"),
+	LITTLETILES("littletiles")
 	;
 
 	private final String modId;
