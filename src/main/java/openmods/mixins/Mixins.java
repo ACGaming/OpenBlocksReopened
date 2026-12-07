@@ -5,16 +5,13 @@ import zone.rong.mixinbooter.Context;
 import java.util.List;
 
 public enum Mixins {
-	CUSTOM_RENDER_LAYERS(
-		Static.MIXIN_HANDLER.create("custom_render_layers")
-			.setDescription("Adds support for custom render layers")
-			.early("mixins.openmods.customrenderlayer.minecraft.json")
-			.lateMod(Mods.NOTHIRIUM, "mixins.openmods.customrenderlayer.nothirium.json")
-	),
 	SKY_BLOCK_RENDERING(
 		Static.MIXIN_HANDLER.create("sky_block_rendering")
-			.setDescription("Adds skybox rendering for sky blocks", "Requires \"custom_render_layers\"")
+			.setDescription("Adds skybox rendering for sky blocks")
 			.early("mixins.openblocks.skyblock.minecraft.json")
+			.lateMod(Mods.NOTHIRIUM.modId(), "mixins.openblocks.skyblock.nothirium.json")
+			.lateMod(Mods.CELERITAS.modId(), "mixins.openblocks.skyblock.celeritas.json")
+			.lateMod(Mods.LITTLETILES.modId(), "mixins.openblocks.skyblock.littletiles.json")
 	),
 	;
 

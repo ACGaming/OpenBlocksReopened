@@ -1,10 +1,9 @@
 #version 120
 
 uniform sampler2D skyboxTexture;
-uniform vec2 screenSize;
+
+varying vec4 vScreenUV;
 
 void main() {
-    vec2 uv = gl_FragCoord.xy / screenSize;
-    vec4 color = texture2D(skyboxTexture, uv);
-    gl_FragColor = vec4(color.xyz, 1.0);
+    gl_FragColor = vec4(texture2DProj(skyboxTexture, vScreenUV).rgb, 1.0);
 }

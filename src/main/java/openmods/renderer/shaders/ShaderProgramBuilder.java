@@ -53,12 +53,8 @@ public class ShaderProgramBuilder {
 			throw new OpenGLException("Shader link error: " + ShaderHelper.methods().getProgramLogInfo(program));
 		}
 
-		for (Integer shader : shaders)
+		for (Integer shader : shaders) {
 			ShaderHelper.methods().glDetachShader(program, shader);
-
-		ShaderHelper.methods().glValidateProgram(program);
-		if (ShaderHelper.methods().glGetProgrami(program, GL20.GL_VALIDATE_STATUS) == GL11.GL_FALSE) {
-			throw new OpenGLException("Shader validate error: " + ShaderHelper.methods().getProgramLogInfo(program));
 		}
 
 		return new ShaderProgram(program, shaders);

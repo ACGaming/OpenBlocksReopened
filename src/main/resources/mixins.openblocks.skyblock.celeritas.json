@@ -1,0 +1,20 @@
+{
+  "package": "openblocks.mixins.skyblock.celeritas",
+  "refmap": "openblocks.refmap.json",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "BakedQuadGroupAnalyzerMixin",
+    "PassConfigurationMixin",
+    "ShaderChunkRendererMixin",
+    "VintageChunkBuildContextMixin"
+  ],
+  "client": [
+  ]
+}
